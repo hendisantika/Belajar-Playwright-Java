@@ -71,7 +71,7 @@ mvn test -Dtest=App1Test#test1
   dikirim ke GitHub untuk meningkatkan kualitas alert Dependabot.
 - **Dependabot** (`.github/dependabot.yml`): update mingguan (Senin 05:00 WIB) untuk Maven dan
   GitHub Actions, dengan pengelompokan PR (`playwright`, `test-libraries`, `maven-plugins`,
-  `github-actions`), label otomatis, dan prefix commit conventional (`chore(deps)`, `ci(deps)`).
+  `github-actions`), label otomatis, dan prefix commit conventional (`chore(deps)`, `chore(deps-dev)`, `ci(deps)`).
 
 ## Author
 
