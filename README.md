@@ -24,7 +24,7 @@ src
 └── test/java/id/co/pkp
     ├── App1Test.java                      # kumpulan contoh test Playwright
     └── retry                              # contoh retry (TestNG IRetryAnalyzer) & pop-up
-        ├── PopUp.java
+        ├── PopUpTest.java
         ├── Retry.java
         └── RetryAnalyzer.java
 ```

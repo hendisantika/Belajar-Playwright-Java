@@ -28,6 +28,20 @@
             <version>6.1.3</version>
             <scope>test</scope>
         </dependency>
+        <!-- Engine agar Surefire benar-benar menjalankan test JUnit Jupiter -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Engine agar test TestNG ikut jalan di JUnit Platform bersama test JUnit -->
+        <dependency>
+            <groupId>org.junit.support</groupId>
+            <artifactId>testng-engine</artifactId>
+            <version>1.1.0</version>
+            <scope>test</scope>
+        </dependency>
         <!-- https://mvnrepository.com/artifact/org.testng/testng -->
         <dependency>
             <groupId>org.testng</groupId>
@@ -51,6 +65,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
+                <configuration>
+                    <!-- Test e2e mengakses situs eksternal: ulangi test yang gagal karena gangguan jaringan sesaat -->
+                    <rerunFailingTestsCount>2</rerunFailingTestsCount>
+                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -52,9 +52,10 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://10.8.11.1:8761/");
+        // http:// harus di-redirect ke https://
+        page.navigate("http://playwright.dev/");
         String currentUrl = page.url();
-        String expectedUrl = "https://10.8.11.1:8761/";
+        String expectedUrl = "https://playwright.dev/";
         if (currentUrl.equals(expectedUrl)) {
             System.out.println("URL is correct: " + currentUrl);
         } else {
@@ -99,11 +100,11 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/dropdown1/");
-        Locator locator = page.locator("select.custom-select option >> nth=-2");
+        page.navigate("https://the-internet.herokuapp.com/dropdown");
+        Locator locator = page.locator("select#dropdown option >> nth=-2");
         String attributeV = locator.getAttribute("value");
 
-        if (attributeV.equals("item3")) {
+        if (attributeV.equals("1")) {
             System.out.println("Attribute value is correct!");
         } else {
             System.out.println("Attribute value is incorrect.");
@@ -140,11 +141,11 @@ public class App1Test {
         BrowserContext browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false))
                 .newContext();
         Page page = browser.newPage();
-        page.navigate("https://www.programsbuzz.com/user/login");
-        page.locator("#edit-name").type("yuji");
-        page.locator("#edit-pass").type("yuji");
-        page.locator("(//input[@type='submit'])[2]").click();
-        String actualText = page.locator("//a[normalize-space()='Forgot your password?']").textContent();
+        page.navigate("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+        page.locator("input[name='username']").fill("yuji");
+        page.locator("input[name='password']").fill("yuji");
+        page.locator("button[type='submit']").click();
+        String actualText = page.locator("//p[normalize-space()='Forgot your password?']").textContent().trim();
         System.out.println(actualText);
         String expectedText = "Forgot your password?";
         SoftAssert soft = new SoftAssert();
@@ -165,9 +166,9 @@ public class App1Test {
         BrowserContext browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false))
                 .newContext();
         Page page = browser.newPage();
-        page.navigate("http://www.programsbuzz.com");
+        page.navigate("https://the-internet.herokuapp.com/");
         String title = page.title();
-        String expectedTitle = "ProgramsBuzz - Online Technical Courses";
+        String expectedTitle = "The Internet";
         if (title.equalsIgnoreCase(expectedTitle)) {
             System.out.println("Title Match Verified");
         } else {
@@ -186,7 +187,7 @@ public class App1Test {
         BrowserContext browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false))
                 .newContext();
         Page page = browser.newPage();
-        page.navigate("http://www.programsbuzz.com");
+        page.navigate("https://the-internet.herokuapp.com/");
         Locator body = page.locator("body");
         String bodyText = body.textContent();
         Assert.assertFalse(bodyText.contains("Spam Message"), "Spam Text Not Found!!");
@@ -203,9 +204,9 @@ public class App1Test {
         BrowserContext browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false))
                 .newContext();
         Page page = browser.newPage();
-        page.navigate("http://www.programsbuzz.com/user/login");
-        page.locator("#edit-name").type("Naruto");
-        page.locator("#edit-pass").type("uzumaki");
+        page.navigate("https://the-internet.herokuapp.com/login");
+        page.locator("#username").type("Naruto");
+        page.locator("#password").type("uzumaki");
 
         String currentUrl = page.url();
         System.out.println(currentUrl);
@@ -221,10 +222,10 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("https://www.programsbuzz.com");
-        page.locator("#edit-submit--3").click();
-        page.locator("//input[@id='edit-keys']").type("Playwright");
-        page.locator("//input[@id='edit-submit']").click();
+        page.navigate("https://quotes.toscrape.com/search.aspx");
+        page.locator("#author").selectOption("Albert Einstein");
+        page.locator("#tag").selectOption("change");
+        page.locator("input[type='submit']").click();
         page.goBack();
         page.goForward();
         page.close();
@@ -239,7 +240,7 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/upload1/");
+        page.navigate("https://the-internet.herokuapp.com/upload");
         page.close();
         browser.close();
         playwright.close();
@@ -251,10 +252,9 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/popup/");
+        page.navigate("https://jqueryui.com/resources/demos/dialog/modal-message.html");
         page.reload();
-        page.locator("//a[normalize-space()='JQuery Popup Model']").click();
-        String textContent = page.locator("//p[normalize-space()='This is Sample Popup.']").textContent();
+        String textContent = page.locator("#dialog-message p").first().textContent();
         System.out.println(textContent);
         page.close();
         browser.close();
@@ -292,24 +292,24 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
-        Locator listEle = page.locator("//h3[@class='search-result__title']");
+        page.navigate("https://quotes.toscrape.com/");
+        Locator listEle = page.locator("//div[@class='quote']//a[text()='(about)']");
 //        Find the First Element using the first method
         listEle.first().click();
 
 //        Find the First Element using Nth Method
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
-        Locator listEle2 = page.locator("//h3[@class='search-result__title']");
+        page.navigate("https://quotes.toscrape.com/");
+        Locator listEle2 = page.locator("//div[@class='quote']//a[text()='(about)']");
         listEle2.nth(0).click();
 
 //        Find the Last Element using the last method
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
-        Locator listEle3 = page.locator("//h3[@class='search-result__title']");
+        page.navigate("https://quotes.toscrape.com/");
+        Locator listEle3 = page.locator("//div[@class='quote']//a[text()='(about)']");
         listEle3.last().click();
 
 //        Find the Last Element using Nth Method
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
-        Locator listEle4 = page.locator("//h3[@class='search-result__title']");
+        page.navigate("https://quotes.toscrape.com/");
+        Locator listEle4 = page.locator("//div[@class='quote']//a[text()='(about)']");
         listEle4.nth(-1).click();
 
         page.close();
@@ -323,20 +323,20 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
+        page.navigate("https://quotes.toscrape.com/");
 
-        Locator listEle = page.locator("//h3[@class='search-result__title']");
+        Locator listEle = page.locator("//div[@class='quote']/span[@class='text']");
 
         int count = listEle.count();
         Assert.assertEquals(count, 10);
 
 //        Nth content filter
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
+        page.navigate("https://quotes.toscrape.com/");
         String textContent = listEle.nth(1).textContent();
         System.out.println(textContent);
 
 //        Display a list of texts
-        page.navigate("https://www.programsbuzz.com/search/node?keys=playwright+java");
+        page.navigate("https://quotes.toscrape.com/");
         List<String> allTextContents = listEle.allTextContents();
         System.out.println(allTextContents);
         allTextContents.forEach(System.out::println);
@@ -357,10 +357,10 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("https://www.programsbuzz.com/user/login");
-        page.locator("//input[@id= 'edit-name']").type("Naruto");
-//        page.locator("xpath=//input[@id= 'edit-name']").type("Naruto");
-        page.locator("//input[@id= 'edit-pass']").type("Sasuke");
+        page.navigate("https://the-internet.herokuapp.com/login");
+        page.locator("//input[@id= 'username']").type("Naruto");
+//        page.locator("xpath=//input[@id= 'username']").type("Naruto");
+        page.locator("//input[@id= 'password']").type("Sasuke");
 
         page.close();
         browser.close();
@@ -373,13 +373,13 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/dropdown1/");
-        page.selectOption(".custom-select", "item2");
+        page.navigate("https://the-internet.herokuapp.com/dropdown");
+        page.selectOption("#dropdown", "2");
 
         // Dynamic DropDown
-        page.navigate("http://autopract.com/selenium/dropdown4/");
-        page.locator("//span[@class='caret']").click();
-        Locator countries = page.locator("//div[@role='combobox']");
+        page.navigate("https://demo.automationtesting.in/Register.html");
+        page.locator("//span[@role='combobox']").click();
+        Locator countries = page.locator("//ul[@id='select2-country-results']");
         List<String> allInnerTexts = countries.allInnerTexts();
 
         allInnerTexts.forEach(System.out::println);
@@ -403,8 +403,6 @@ public class App1Test {
         int autoCcount = autoC.count();
         System.out.println("autoCcount: " + autoCcount);
 
-        page.pause();
-
         for (int i = 0; i < autoCcount; i++) {
             String autoCText = autoC.nth(i).textContent();
             System.out.println("Yg dicari: " + autoCText);
@@ -427,20 +425,17 @@ public class App1Test {
         Page page = browser.newPage();
 
 //        Using Click
-        page.navigate("http://autopract.com/selenium/form5//");
-        page.locator("//input[@value='two']").click();
+        page.navigate("https://demo.automationtesting.in/Register.html");
+        page.locator("//input[@value='Cricket']").click();
 
 //        Using Check
-//        page.navigate("http://autopract.com/selenium/form5//");
-        page.locator("//input[@value='four']").check();
+        page.locator("//input[@value='Movies']").check();
 
 //        Using Uncheck
-//        page.navigate("http://autopract.com/selenium/form5//");
-        page.locator("//input[@value='four']").uncheck();
+        page.locator("//input[@value='Movies']").uncheck();
 
-//        page.navigate("http://autopract.com/selenium/form5/");
-        page.locator("input[value='CA']").click();
-        page.locator("input[value='mac']").check();
+        page.locator("input[value='Male']").click();
+        page.locator("input[value='Hockey']").check();
 
         page.close();
         browser.close();
@@ -527,9 +522,9 @@ public class App1Test {
                 new Browser.NewContextOptions().setRecordVideoDir(Paths.get("Videos/")).setRecordVideoSize(1280, 720));
         Page page = newContext.newPage();
 
-        page.navigate("http://autopract.com/selenium/alert5/");
+        page.navigate("https://the-internet.herokuapp.com/javascript_alerts");
         page.onDialog(Dialog::accept);
-        page.locator("#alert-button").click();
+        page.locator("button[onclick='jsAlert()']").click();
 
         newContext.close();
         playwright.close();
@@ -544,9 +539,9 @@ public class App1Test {
                 new Browser.NewContextOptions().setRecordVideoDir(Paths.get("Videos/")).setRecordVideoSize(1280, 720));
         Page page = newContext.newPage();
 
-        page.navigate("http://autopract.com/selenium/alert5/");
+        page.navigate("https://the-internet.herokuapp.com/javascript_alerts");
         page.onDialog(Dialog::dismiss);
-        page.locator("#confirm-button").click();
+        page.locator("button[onclick='jsConfirm()']").click();
 
         newContext.close();
         playwright.close();
@@ -561,11 +556,11 @@ public class App1Test {
                 new Browser.NewContextOptions().setRecordVideoDir(Paths.get("Videos/")).setRecordVideoSize(1280, 720));
         Page page = newContext.newPage();
 
-        page.navigate("http://autopract.com/selenium/alert5/");
+        page.navigate("https://the-internet.herokuapp.com/javascript_alerts");
         page.onDialog(dialog -> {
             dialog.accept("20");
         });
-        page.locator("#prompt-button").click();
+        page.locator("button[onclick='jsPrompt()']").click();
 
         newContext.close();
         playwright.close();
@@ -578,17 +573,16 @@ public class App1Test {
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
 
-        page.navigate("http://autopract.com/selenium/popup/");
+        page.navigate("https://the-internet.herokuapp.com/windows");
 
         Page popUp = page.waitForPopup(() -> {
-            page.locator("//a[normalize-space()='Open Link in Popup']").click();
+            page.locator("//a[normalize-space()='Click Here']").click();
         });
         popUp.waitForLoadState();
         System.out.println(popUp.title());
 
-        page.navigate("http://autopract.com/selenium/popup/");
-        page.locator("//a[normalize-space()='JQuery Popup Model']").click();
-        String textContent = page.locator("//p[normalize-space()='This is Sample Popup.']").textContent();
+        page.navigate("https://jqueryui.com/resources/demos/dialog/modal-message.html");
+        String textContent = page.locator("#dialog-message p").first().textContent();
         System.out.println(textContent);
 
         page.close();
@@ -602,7 +596,7 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/upload1/");
+        page.navigate("https://the-internet.herokuapp.com/upload");
 //        page.setInputFiles("//input[@type='file']",
 //                Paths.get("C:\\Users\\naruto\\git\\Assignments\\Selenium\\target\\CRED.xlsx"));
 //        page.screenshot(new Page.ScreenshotOptions()
@@ -640,10 +634,10 @@ public class App1Test {
                         Paths.get("Videos/")).setRecordVideoSize(1280, 720));
         Page page = newContext.newPage();
 
-        page.navigate("https://www.programsbuzz.com/user/login");
+        page.navigate("https://the-internet.herokuapp.com/login");
 
-        page.locator("#edit-name").type("Naruto");
-        page.locator("#edit-pass").type("Madara");
+        page.locator("#username").type("Naruto");
+        page.locator("#password").type("Madara");
 
         newContext.close();
         playwright.close();
@@ -655,9 +649,9 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://demo.automationtesting.in/FileDownload.html");
+        page.navigate("https://demoqa.com/upload-download");
 //        Download waitForDownload = page.waitForDownload(() -> page.locator("//a[@type='button']").click());
-        Download waitForDownload = page.waitForDownload(page.locator("a.btn.btn-primary")::click);
+        Download waitForDownload = page.waitForDownload(page.locator("#downloadButton")::click);
 //        Download waitForDownload = page.waitForDownload(page.locator("//html/body/section/div[1]/div/div/div[1]/a")::click);
         // Wait for the download to start
         // Perform the action that initiates download
@@ -689,12 +683,12 @@ public class App1Test {
         page.navigate("https://the-internet.herokuapp.com/download");
         Download download = page.waitForDownload(() -> {
             // Perform the action that initiates download
-            page.click("[href=\"download/dummy.pdf\"]");
+            // daftar file di halaman ini dinamis, jadi ambil link download pertama
+            page.locator("a[href^='download/']").first().click();
         });
 // Wait for the download process to complete
         Path path = download.path();
         System.out.println(path.toString());
-        page.pause();
         page.close();
         browser.close();
         playwright.close();
@@ -707,9 +701,8 @@ public class App1Test {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
-        page.navigate("http://autopract.com/selenium/upload1/");
-        page.setInputFiles("//input[@type='file']",
-                Paths.get("/Users/hendisantika/IdeaProjects/fincore/demo-playwright/Uploads/ayana.png"));
+        page.navigate("https://the-internet.herokuapp.com/upload");
+        page.setInputFiles("//input[@type='file']", Paths.get("Uploads/ayana.png"));
 
         page.close();
         browser.close();
@@ -726,11 +719,10 @@ public class App1Test {
         //https://playwright.dev/java/docs/api/class-keyboard
         page.navigate("https://the-internet.herokuapp.com/upload");
         FileChooser fileChooser = page.waitForFileChooser(() -> page.click("#file-upload"));
-        fileChooser.setFiles(Paths.get("/Users/hendisantika/IdeaProjects/fincore/demo-playwright/Uploads/ayana.png"));
-        page.click("input:has-text(\"Upload\")");
+        fileChooser.setFiles(Paths.get("Uploads/ayana.png"));
+        page.click("#file-submit");
         page.waitForLoadState();
         System.out.println(page.locator("#uploaded-files").textContent());
-        page.pause();
 
         page.close();
         browser.close();
@@ -744,9 +736,9 @@ public class App1Test {
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
         page.navigate("https://www.w3schools.com/howto/howto_css_dropdown.asp");
-        Locator hover = page.locator(".dropbtn");
+        Locator hover = page.locator(".dropdown2 .dropbtn");
         hover.hover();
-        page.locator("//*[@id=\"main\"]/div[3]/div/a[1]").click();
+        page.locator(".dropdown2 .dropdown-content a").first().click();
         System.out.println(page.title());
         browser.close();
         playwright.close();
@@ -961,7 +953,7 @@ public class App1Test {
         lastName.type("Hello Last name");
 
         // Email field is inside of the above firstFrame
-        FrameLocator nestedSecondFrame = firstFrame.frameLocator("//iframe[@class='has-background-white']");
+        FrameLocator nestedSecondFrame = firstFrame.frameLocator("//iframe[@src='/innerframe']");
         // Now let's enter the values at Enter email is in Email fild.
         Locator emailInsideOfTwoFrames = nestedSecondFrame.locator("//input[@name='email']");
         emailInsideOfTwoFrames.type("johndoe@yahoo.co.uk");

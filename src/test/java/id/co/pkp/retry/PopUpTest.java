@@ -18,29 +18,30 @@ import org.testng.annotations.Test;
  * Time: 14:58
  * To change this template use File | Settings | File Templates.
  */
-public class PopUp {
+public class PopUpTest {
+    private Playwright playwright;
     private Browser browser;
     private Page page;
 
     @BeforeTest
-    private void setUp() throws InterruptedException {
-        try (Playwright playwright = Playwright.create()) {
-            browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-            page = browser.newPage();
-            page.navigate("https://www.programsbuzz.com");
-        }
+    public void setUp() {
+        playwright = Playwright.create();
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+        page = browser.newPage();
+        page.navigate("https://quotes.toscrape.com/search.aspx");
     }
 
     @AfterTest
-    private void tearDown() {
+    public void tearDown() {
         browser.close();
+        playwright.close();
     }
 
     @Test(retryAnalyzer = Retry.class)
     public void popUp() throws Throwable {
-        page.locator("//i[@class='fas fa-search']").click();
-        page.locator("//input[@id='edit-keys']").type("Playwright");
-        page.locator("//input[@id='edit-submit']").click();
+        page.locator("#author").selectOption("Albert Einstein");
+        page.locator("#tag").selectOption("change");
+        page.locator("input[type='submit']").click();
         page.goBack();
         page.goForward();
     }
