@@ -20,9 +20,9 @@ public class App1 {
         try (Playwright playwright = Playwright.create()) {
             Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
             Page page = browser.newPage();
-            page.navigate("http://www.programsbuzz.com/user/login");
-            page.locator("#edit-name").type("Naruto");
-            page.locator("#edit-pass").type("uzumaki");
+            page.navigate("https://the-internet.herokuapp.com/login");
+            page.locator("#username").type("Naruto");
+            page.locator("#password").type("uzumaki");
             browser.close();
             playwright.close();
         }
