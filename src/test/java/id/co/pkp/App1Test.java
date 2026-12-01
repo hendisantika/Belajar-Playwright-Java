@@ -444,8 +444,8 @@ public class App1Test {
 
     @Test
     @DisplayName("Handle Frame in Playwright Java")
-    @Disabled()
-    @Ignore("Ignore Handle Frame in Playwright Java")
+//    @Disabled()
+//    @Ignore("Ignore Handle Frame in Playwright Java")
     public void handleFrameTest() {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
@@ -483,17 +483,18 @@ public class App1Test {
 
     @Test
     @DisplayName("Handle Multiple Tabs in Playwright Java")
-    @Disabled
-    @Ignore("Ignore Handle Multiple Tabs in Playwright Java")
+//    @Disabled
+//    @Ignore("Ignore Handle Multiple Tabs in Playwright Java")
     public void HandleMultipleTabsTest() {
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
         Page page = browser.newPage();
 
-        page.navigate("https://www.programsbuzz.com/");
+        page.navigate("https://autochem.id");
 
         page.waitForPopup(new Page.WaitForPopupOptions().setPredicate(p -> p.context().pages().size() == 2), () -> {
-            page.locator("a[href='https://www.ivagus.com']").click();
+            // Link sosial media ini memakai target="_blank" (muncul 2x di halaman, ambil yang pertama)
+            page.locator("a[href='https://web.facebook.com/Autochem/']").first().click();
         });
 
         List<Page> pages = page.context().pages();
@@ -503,11 +504,11 @@ public class App1Test {
             System.out.println(tabs.url());
         }
 
-        Page pbPage = pages.get(0);
-        Page ivagusPage = pages.get(1);
+        Page autochemPage = pages.get(0);
+        Page facebookPage = pages.get(1);
 
-        System.out.println(pbPage.url());
-        System.out.println(ivagusPage.url());
+        System.out.println(autochemPage.url());
+        System.out.println(facebookPage.url());
 
         page.close();
         playwright.close();
